@@ -18,6 +18,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+    "net"
 
 	"github.com/jakeloud/jl/ip_getter"
 	"golang.org/x/crypto/pbkdf2"
@@ -387,14 +388,13 @@ func (project *Project) DeployWithNewPort() error {
 	confMu.Lock()
 	conf, err := getConf()
 	if err == nil {
-		takenPorts := reservedReleasePorts()
-		for _, configuredProject := range conf.Projects {
-			takenPorts[configuredProject.Port] = true
-		}
-		project.Port = 38000
-		for takenPorts[project.Port] {
-			project.Port++
-		}
+        listener, err := net.Listen("tcp", ":0")
+        if err != nil {
+            return err
+        }
+        project.Port = listener.Addr().(*net.TCPAddr).Port
+        listener.Close()
+
 		projectIndex := -1
 		for i, configuredProject := range conf.Projects {
 			if configuredProject.Name == project.Name {

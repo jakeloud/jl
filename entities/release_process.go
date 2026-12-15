@@ -66,16 +66,6 @@ func projectReleases(projectName string, includeCurrent bool, current int) []*Re
 	return result
 }
 
-func reservedReleasePorts() map[int]bool {
-	releasesMu.RLock()
-	defer releasesMu.RUnlock()
-	ports := make(map[int]bool, len(releases))
-	for _, release := range releases {
-		ports[release.Port] = true
-	}
-	return ports
-}
-
 func getRelease(projectName string, releaseNumber int) (*Release, bool) {
 	releasesMu.RLock()
 	release, ok := releases[releaseID(projectName, releaseNumber)]
