@@ -12,7 +12,7 @@ machines.
 
 ## Installation
 
-Debian 11 is recommended. Other debian-based distros should work as well.
+Debian 13 is recommended. Other debian-based distros should work as well.
 
 [release page](https://github.com/jakeloud/jl/releases/)
 
@@ -21,7 +21,7 @@ Execute this on the server:
 sudo su
 ```
 ```
-wget https://github.com/jakeloud/jl/releases/download/v2.1.4/jl
+wget https://github.com/jakeloud/jl/releases/download/v2.1.5/jl
 chmod +x jl
 ./jl
 ```
